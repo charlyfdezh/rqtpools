@@ -6,8 +6,6 @@
 //    Google y ChatGPT/Gemini/Claude, así que debe entenderse sin leer nada más.
 //  - Solo datos verdaderos y comprobables. Nada de cifras o reseñas inventadas.
 
-export const ZONAS = ['Madrid capital', 'Pozuelo de Alarcón', 'Las Rozas de Madrid', 'Boadilla del Monte', 'Majadahonda', 'Alcobendas'];
-
 export const SERVICIOS = [
   {
     slug: 'mantenimiento-piscinas-madrid',
@@ -34,6 +32,10 @@ export const SERVICIOS = [
         html: `<p>En temporada de baño (aproximadamente de mayo a septiembre) lo recomendable es <strong>una visita a la semana</strong>: con calor y bañistas el agua consume desinfectante muy rápido y las algas aparecen en pocos días. Fuera de temporada basta con visitas más espaciadas, según el estado de la piscina, o con un <a href="/servicios/apertura-cierre-temporada-piscina/" class="font-700 text-brandDeep underline">invernaje</a> bien hecho.</p>`
       },
       {
+        h2: 'Mantenimiento en Madrid noroeste y en los barrios del norte',
+        html: `<p class="text-muted">Mantenemos piscinas de chalets y comunidades en toda la zona noroeste: <a href="/zonas/madrid-noroeste/" class="font-700 text-brandDeep underline">Madrid noroeste</a> reúne <a href="/zonas/pozuelo-de-alarcon/" class="font-700 text-brandDeep underline">Pozuelo de Alarcón</a>, <a href="/zonas/las-rozas-de-madrid/" class="font-700 text-brandDeep underline">Las Rozas</a>, <a href="/zonas/majadahonda/" class="font-700 text-brandDeep underline">Majadahonda</a>, <a href="/zonas/boadilla-del-monte/" class="font-700 text-brandDeep underline">Boadilla del Monte</a> y <a href="/zonas/torrelodones/" class="font-700 text-brandDeep underline">Torrelodones</a>. En el norte de la capital trabajamos en los barrios de <a href="/zonas/montecarmelo/" class="font-700 text-brandDeep underline">Montecarmelo</a>, <a href="/zonas/sanchinarro/" class="font-700 text-brandDeep underline">Sanchinarro</a> y <a href="/zonas/barajas/" class="font-700 text-brandDeep underline">Barajas</a>, con muchas urbanizaciones de piscina comunitaria. Cada página explica lo que más nos piden en esa zona.</p>`
+      },
+      {
         h2: 'Calendario de una piscina en Madrid',
         html: `<div class="overflow-x-auto rounded-[1.25rem] border border-line bg-white">
   <table class="w-full text-left text-[15px]">
@@ -57,7 +59,7 @@ export const SERVICIOS = [
       ['¿Cada cuánto hay que mantener una piscina?', 'En temporada de baño lo habitual es una visita semanal. Fuera de temporada basta con un mantenimiento más espaciado para conservar el agua en buen estado.'],
       ['¿Hay permanencia?', 'No. El servicio de mantenimiento no tiene permanencia: puedes darlo de baja cuando quieras.'],
       ['¿Cuánto cuesta el mantenimiento de una piscina en Madrid?', 'Depende del tamaño de la piscina, de la frecuencia de las visitas y del estado del agua y los equipos. Por eso damos un presupuesto cerrado y sin compromiso después de conocer tu piscina.'],
-      ['¿Trabajáis también fuera de Madrid capital?', 'Sí. Damos servicio en municipios de la Comunidad de Madrid como Pozuelo de Alarcón, Las Rozas, Boadilla del Monte, Majadahonda y Alcobendas, y alrededores.']
+      ['¿Trabajáis también fuera de Madrid capital?', 'Sí. Damos servicio en el noroeste (Pozuelo de Alarcón, Las Rozas, Majadahonda, Boadilla del Monte y Torrelodones), en el sur (Leganés, Getafe, Alcorcón y Móstoles), en Alcobendas y en barrios del norte de Madrid como Montecarmelo, Sanchinarro y Barajas.']
     ],
     relacionados: ['tratamiento-agua-piscina', 'apertura-cierre-temporada-piscina', 'mantenimiento-piscinas-comunidades'],
     presupuesto: ['Localidad y, si es una urbanización, cuál.', 'Medidas aproximadas de la piscina (largo, ancho y profundidad).', 'Si es particular o de comunidad.', 'Si se desinfecta con cloro o con sal.', 'La frecuencia de visitas que te interesa.', 'Fotos de la piscina y del cuarto de depuración.']
@@ -66,10 +68,10 @@ export const SERVICIOS = [
   {
     slug: 'tratamiento-agua-piscina',
     nombre: 'Tratamiento del agua',
-    title: 'Tratamiento del Agua de Piscinas en Madrid | RQT Pools',
-    description: 'Tratamiento del agua de la piscina en Madrid: ajuste de pH y cloro, agua verde o turbia y piscinas de sal. Presupuesto gratis. Tel. 678 13 70 51.',
-    h1: 'Tratamiento del agua de la piscina',
-    intro: 'Un agua bien tratada es transparente, no irrita los ojos ni la piel y no deja crecer algas. En RQT Pools medimos y ajustamos el pH, el desinfectante (cloro o sal) y la alcalinidad, y si el agua ya está verde o turbia aplicamos un tratamiento de choque para recuperarla. Trabajamos en Madrid y alrededores.',
+    title: 'Tratamiento de Choque para Piscinas en Madrid | RQT Pools',
+    description: 'Tratamiento del agua de piscinas en Madrid: choque para agua turbia o verde, preventivo contra algas y control de cloro y pH. Tel. 678 13 70 51.',
+    h1: 'Tratamiento de choque y del agua de piscinas en Madrid',
+    intro: 'Un agua bien tratada es transparente, no irrita los ojos ni la piel y no deja crecer algas. En RQT Pools medimos y ajustamos el pH, el desinfectante (cloro o sal) y la alcalinidad, y si el agua ya está verde o turbia aplicamos un tratamiento de choque para recuperarla. Trabajamos en Madrid y alrededores, en chalets y en piscinas de comunidad.',
     imagen: 'servicio-particular.webp', imagenSize: [900, 600],
     imagenAlt: 'Agua de piscina transparente y equilibrada',
     incluyeTitulo: 'Qué hacemos',
@@ -104,6 +106,36 @@ export const SERVICIOS = [
   <li><strong class="text-ink">Olor fuerte a cloro y ojos rojos:</strong> suele indicar cloro combinado (cloraminas), es decir, falta de desinfección efectiva, no exceso de cloro.</li>
   <li><strong class="text-ink">Manchas o cal en las paredes:</strong> agua dura y pH alto.</li>
 </ul>`
+      },
+      {
+        h2: 'Tratamiento de choque para agua turbia o verde',
+        html: `<p class="text-muted">Echar cloro sin más rara vez arregla una piscina turbia. Primero buscamos la causa (filtrado corto, filtro sucio o agotado, pH desajustado, exceso de estabilizante) y después actuamos en este orden:</p>
+<ol class="mt-4 space-y-3 text-muted">
+  <li><strong class="text-ink">1.</strong> Limpiamos skimmers, prefiltro y fondo, y lavamos el filtro para que filtre bien desde el principio.</li>
+  <li><strong class="text-ink">2.</strong> Corregimos el pH antes de clorar, porque con pH alto el cloro apenas desinfecta.</li>
+  <li><strong class="text-ink">3.</strong> Aplicamos la cloración de choque y, si el agua está turbia, un clarificante o floculante que ayude al filtro a retener las partículas finas.</li>
+  <li><strong class="text-ink">4.</strong> Mantenemos la depuradora en marcha y volvemos a medir hasta que el desinfectante se estabiliza y el agua queda transparente.</li>
+</ol>
+<p class="mt-4 text-muted">El tiempo de recuperación depende de lo avanzado que esté el problema: un agua algo turbia puede aclararse en pocos días, y una piscina muy verde necesita más tratamientos y limpieza. Si el filtro lleva años sin renovarse, puede hacer falta un <a href="/servicios/cambio-lecho-filtrante/" class="font-700 text-brandDeep underline">cambio de arena o vidrio</a>.</p>`
+      },
+      {
+        h2: 'Tratamiento preventivo contra algas',
+        html: `<p class="text-muted">Es mucho más barato evitar las algas que eliminarlas. El tratamiento preventivo consiste en mantener cada semana las condiciones en las que las algas no prosperan:</p>
+<ul class="mt-4 space-y-3 text-muted">
+  <li>• Desinfectante en su rango y pH estable, con la alcalinidad controlada.</li>
+  <li>• Horas de filtrado suficientes para el calor y el uso de la piscina.</li>
+  <li>• Cepillado de paredes y rincones donde el agua circula peor.</li>
+  <li>• Algicida de mantenimiento cuando la piscina lo necesita, sin abusar de él.</li>
+  <li>• Dosis de refuerzo antes de una ola de calor, tras una tormenta o después de un uso intenso.</li>
+</ul>`
+      },
+      {
+        h2: 'Control de cloro y pH',
+        html: `<p class="text-muted">El cloro y el pH son los dos parámetros que más cambian de una semana a otra. Medimos el cloro libre y el combinado, el pH y la alcalinidad, y ajustamos solo lo necesario. Si el pH está fuera de rango, el cloro pierde eficacia aunque haya mucho en el agua; por eso se corrige primero. En las piscinas de sal el clorador produce el cloro, pero el pH tiende a subir y el nivel de sal y el estado de la célula también hay que controlarlos. Los rangos orientativos están en la tabla de arriba.</p>`
+      },
+      {
+        h2: 'Tratamiento del agua en piscinas de comunidad',
+        html: `<p class="text-muted">En una piscina comunitaria entran muchos bañistas a la vez y el desinfectante se consume deprisa, sobre todo en julio y agosto. Además, las piscinas de uso colectivo están sujetas al Real Decreto 742/2013, que establece los criterios técnico-sanitarios de las piscinas, y a la normativa autonómica. En la práctica significa llevar un control periódico del agua con registro de los valores. Los requisitos concretos dependen del tipo de piscina, y la responsabilidad recae en el titular de la piscina, por lo que conviene un servicio que mida con regularidad y deje constancia. Más detalles en nuestro servicio para <a href="/servicios/mantenimiento-piscinas-comunidades/" class="font-700 text-brandDeep underline">comunidades de vecinos</a>.</p>`
       }
     ],
     proceso: [
@@ -115,7 +147,10 @@ export const SERVICIOS = [
       ['¿Por qué se pone verde el agua de la piscina?', 'Por la proliferación de algas, que aparece cuando falta desinfectante, el pH está alto, el filtrado es insuficiente o hace mucho calor. Se recupera con un tratamiento de choque y corrigiendo la causa.'],
       ['¿Qué pH debe tener el agua de la piscina?', 'Entre 7,2 y 7,6. Es el rango en el que el cloro trabaja bien y el agua no irrita los ojos ni la piel.'],
       ['Si huele mucho a cloro, ¿es que hay demasiado?', 'Normalmente no. El olor fuerte procede del cloro combinado (cloraminas), que se forma cuando el cloro reacciona con la suciedad de los bañistas. Indica que hace falta más desinfección efectiva.'],
-      ['¿Una piscina de sal también necesita mantenimiento?', 'Sí. El clorador salino produce cloro a partir de la sal, pero hay que controlar el pH (tiende a subir), el nivel de sal y limpiar la célula de cal periódicamente.']
+      ['¿Una piscina de sal también necesita mantenimiento?', 'Sí. El clorador salino produce cloro a partir de la sal, pero hay que controlar el pH (tiende a subir), el nivel de sal y limpiar la célula de cal periódicamente.'],
+      ['¿Cómo se recupera una piscina con agua turbia?', 'Se busca la causa (filtro sucio, pH alto, poco filtrado), se corrige el pH, se aplica un tratamiento de choque con clarificante si hace falta y se mantiene la depuradora en marcha hasta que el agua queda transparente.'],
+      ['¿Qué es un tratamiento preventivo contra algas?', 'Es mantener el agua en las condiciones en las que las algas no crecen (desinfectante y pH en rango, filtrado suficiente, cepillado) y reforzarlo antes del calor intenso. Evita tener que hacer después un tratamiento de choque.'],
+      ['¿Cada cuánto hay que controlar el cloro y el pH?', 'En temporada de baño, como mínimo una vez por semana, y con más frecuencia en piscinas de comunidad o con mucho calor. En una piscina de uso colectivo conviene además anotar los valores medidos.']
     ],
     relacionados: ['mantenimiento-piscinas-madrid', 'cambio-lecho-filtrante', 'reparacion-equipos-piscina'],
     presupuesto: ['Una foto del agua tal como está ahora.', 'Si la piscina es de cloro o de sal.', 'Los últimos valores de pH y cloro, si los mides.', 'Medidas aproximadas de la piscina.', 'Desde cuándo está así el agua.']
@@ -124,10 +159,10 @@ export const SERVICIOS = [
   {
     slug: 'cambio-lecho-filtrante',
     nombre: 'Cambio de lecho filtrante',
-    title: 'Cambio de Lecho Filtrante de Piscina en Madrid | RQT Pools',
-    description: 'Cambio de arena o vidrio del filtro de la piscina en Madrid. Cuándo cambiar el lecho filtrante, señales y diferencias. Presupuesto gratis: 678 13 70 51.',
-    h1: 'Cambio de lecho filtrante de la piscina',
-    intro: 'El lecho filtrante es la carga de arena o vidrio que hay dentro del filtro de la piscina y que retiene la suciedad del agua. Con los años se compacta y deja de filtrar bien, por lo que suele cambiarse cada 3-5 años si es arena y cada 6-10 años si es vidrio. En RQT Pools vaciamos el filtro, lo limpiamos, revisamos sus piezas interiores y lo rellenamos con carga nueva, sin necesidad de vaciar la piscina.',
+    title: 'Cambio de Arena del Filtro de Piscina en Madrid | RQT Pools',
+    description: 'Cambio de arena del filtro de la piscina en Madrid (lecho filtrante de arena o vidrio): cuándo hacerlo y señales. Presupuesto gratis: 678 13 70 51.',
+    h1: 'Cambio de arena del filtro de la piscina en Madrid',
+    intro: 'El cambio de arena del filtro es la sustitución del lecho filtrante, la carga de arena o vidrio que hay dentro del filtro de la piscina y que retiene la suciedad del agua. Trabajamos en Madrid y alrededores. El lecho de arena o vidrio que hay dentro del filtro de la piscina y que retiene la suciedad del agua. Con los años se compacta y deja de filtrar bien, por lo que suele cambiarse cada 3-5 años si es arena y cada 6-10 años si es vidrio. En RQT Pools vaciamos el filtro, lo limpiamos, revisamos sus piezas interiores y lo rellenamos con carga nueva, sin necesidad de vaciar la piscina.',
     imagen: 'tecnicos.webp', imagenSize: [1000, 667],
     imagenAlt: 'Piscina con el filtro recién revisado y el agua transparente',
     incluyeTitulo: 'Cómo hacemos el cambio',
@@ -173,6 +208,7 @@ export const SERVICIOS = [
     faqs: [
       ['¿Cada cuánto hay que cambiar el lecho filtrante de la piscina?', 'Depende de la carga: la arena de sílex se cambia cada 3-5 años, el vidrio filtrante cada 6-10 años y el vidrio activado tipo AFM dura más de 10 años según el fabricante. El uso de la piscina y los lavados del filtro también influyen. Lo revisamos sin compromiso.'],
       ['¿Hay que vaciar la piscina para cambiar la arena del filtro?', 'No. El cambio se hace en el filtro, con la depuradora parada y las válvulas cerradas. La piscina se puede seguir usando en cuanto el equipo vuelve a funcionar.'],
+      ['¿Cuánto cuesta cambiar la arena del filtro de una piscina?', 'Depende del tamaño del filtro (cuántos kilos de carga lleva), del tipo de carga que elijas (arena o vidrio) y del estado de las piezas interiores. Con el diámetro o el modelo del filtro te damos un precio cerrado.'],
       ['¿Es mejor la arena o el vidrio para el filtro?', 'El vidrio filtra más fino, dura el doble o más (6-10 años frente a 3-5 de la arena) y necesita menos lavados, pero cuesta más. La arena de sílex es más económica. Te recomendamos uno u otro según el uso de tu piscina.']
     ],
     relacionados: ['instalacion-filtros-depuradoras', 'tratamiento-agua-piscina', 'reparacion-equipos-piscina'],
@@ -225,9 +261,9 @@ export const SERVICIOS = [
   {
     slug: 'lonas-cubiertas-piscina',
     nombre: 'Lonas y cubiertas',
-    title: 'Lonas y Cubiertas para Piscina en Madrid | RQT Pools',
-    description: 'Lonas de invierno, cubiertas de verano y mantas térmicas para piscina, a medida e instaladas en Madrid. Presupuesto gratis: 678 13 70 51.',
-    h1: 'Lonas y cubiertas para piscina a medida',
+    title: 'Lonas para Piscinas a Medida en Madrid | RQT Pools',
+    description: 'Lonas de invierno, cubiertas de verano y mantas térmicas para piscinas a medida en Madrid, fabricadas e instaladas. Presupuesto gratis: 678 13 70 51.',
+    h1: 'Lonas y cubiertas para piscinas a medida en Madrid',
     intro: 'En RQT Pools suministramos e instalamos lonas y cubiertas para piscina hechas a medida en Madrid. Las lonas de invierno protegen la piscina cuando no se usa y reducen el mantenimiento; las cubiertas de verano y mantas térmicas reducen la evaporación y conservan el calor del agua.',
     imagen: 'cta-atardecer.webp', imagenSize: [1600, 1067],
     imagenAlt: 'Piscina al atardecer protegida con cubierta a medida',
@@ -239,6 +275,10 @@ export const SERVICIOS = [
       'Instalación y anclajes por nuestro equipo.'
     ],
     extra: [
+      {
+        h2: 'Qué tenemos en cuenta para hacerla a medida',
+        html: `<p class="text-muted">Una lona a medida solo funciona si encaja con el vaso. Antes de encargarla anotamos la forma de la piscina (rectangular, ovalada o libre), si tiene escalera romana, cascada o rincones, cómo es el borde y dónde se pueden fijar los anclajes: suelo de obra, césped u otro. Con eso la lona queda tensa, no acumula agua y no deja huecos por los que entren hojas.</p>`
+      },
       {
         h2: '¿Para qué sirve cada una?',
         html: `<div class="grid gap-4 sm:grid-cols-2">
@@ -254,6 +294,7 @@ export const SERVICIOS = [
     ],
     faqs: [
       ['¿Suministráis lonas y cubiertas para piscina?', 'Sí. Ofrecemos lonas de invierno, cubiertas de verano y mantas térmicas, hechas a medida e instaladas por nuestro equipo.'],
+      ['¿Hacéis lonas para piscinas a medida en Madrid?', 'Sí. Medimos tu piscina, encargamos la lona o la cubierta a la medida exacta y la instalamos con sus anclajes en Madrid y alrededores. Sirve para piscinas rectangulares, ovaladas o de forma libre.'],
       ['¿Cuándo se pone la lona de invierno?', 'En otoño, cuando termina la temporada de baño y después de hacer el invernaje de la piscina. Se retira en primavera, antes de ponerla a punto.'],
       ['¿Una manta térmica calienta la piscina?', 'No calienta por sí misma, pero conserva el calor que el agua recibe del sol y evita que se pierda por la noche y por evaporación.']
     ],
@@ -303,9 +344,9 @@ export const SERVICIOS = [
     slug: 'deteccion-fugas-piscina',
     nombre: 'Detección de fugas',
     title: 'Detección de Fugas en Piscinas en Madrid | RQT Pools',
-    description: '¿Tu piscina pierde agua? Detectamos y reparamos fugas en el vaso, tuberías y equipos en Madrid. Cómo saber si es fuga o evaporación. Tel. 678 13 70 51.',
-    h1: 'Detección y reparación de fugas en piscinas',
-    intro: 'Si tu piscina pierde más agua de lo normal, puede haber una fuga en el vaso, en las tuberías o en los equipos de depuración. En RQT Pools comprobamos primero si la pérdida es evaporación o una fuga real, localizamos el punto exacto y lo reparamos, en Madrid y alrededores.',
+    description: '¿Tu piscina pierde agua? Detectamos y reparamos fugas en el vaso, tuberías y equipos en Madrid, sin vaciar cuando se puede. Tel. 678 13 70 51.',
+    h1: 'Detección y reparación de fugas en piscinas en Madrid',
+    intro: 'Si tu piscina pierde más agua de lo normal, puede haber una fuga en el vaso, en las tuberías o en los equipos de depuración. En RQT Pools comprobamos primero si la pérdida es evaporación o una fuga real, localizamos el punto exacto y lo reparamos, en Madrid y alrededores, sin vaciar la piscina siempre que el caso lo permite.',
     imagen: 'servicio-particular.webp', imagenSize: [900, 600],
     imagenAlt: 'Piscina revisada para detectar pérdidas de agua',
     incluyeTitulo: 'Dónde suelen estar las fugas',
@@ -314,9 +355,19 @@ export const SERVICIOS = [
       'Focos y pasamuros.',
       'Tuberías enterradas del circuito de depuración.',
       'Bomba, filtro, válvula selectora y juntas del cuarto de depuración.',
-      'Grietas o juntas deterioradas en el vaso.'
+      'Grietas, juntas deterioradas o revestimiento dañado en el vaso.'
     ],
     extra: [
+      {
+        h2: 'Señales de que tu piscina pierde agua',
+        html: `<ul class="space-y-3 text-muted">
+  <li>• Tienes que rellenar la piscina con mucha más frecuencia que otros años o el llenado automático no para.</li>
+  <li>• El nivel baja de forma constante, también en días sin calor ni viento.</li>
+  <li>• La factura del agua ha subido sin motivo claro.</li>
+  <li>• Hay humedad, césped muy verde o charcos junto al vaso, en el solado o en el cuarto de depuración.</li>
+  <li>• Aparecen grietas, baldosas o gresite sueltos, o la bomba aspira aire.</li>
+</ul>`
+      },
       {
         h2: '¿Fuga o evaporación? La prueba del cubo',
         html: `<p class="text-muted">Es normal que en verano la piscina pierda algunos milímetros de agua al día por evaporación. Para saber si hay una fuga, puedes hacer esta prueba:</p>
@@ -326,7 +377,31 @@ export const SERVICIOS = [
   <li><strong class="text-ink">3.</strong> Espera 24-48 horas sin bañarte y sin rellenar la piscina.</li>
   <li><strong class="text-ink">4.</strong> Si el nivel de la piscina ha bajado claramente más que el del cubo, hay una fuga.</li>
 </ol>
-<p class="mt-4 text-muted">Otras señales: tener que rellenar a menudo, humedades o charcos cerca de la piscina o en el cuarto de depuración, baldosas sueltas o aire en la bomba.</p>`
+<p class="mt-4 text-muted">Repite la prueba una segunda vez con la depuradora parada: si la pérdida cambia entre una y otra, el origen suele estar en el circuito de depuración y no en el vaso.</p>`
+      },
+      {
+        h2: 'Cómo localizamos la fuga',
+        // REVISAR CARLOS: equipos que usáis (geófono, cámara de inspección, gas trazador...). Ahora el texto solo habla de "las pruebas habituales"; si usáis equipos concretos, añádelos aquí.
+        html: `<p class="text-muted">Una vez confirmada la fuga, aplicamos las pruebas habituales para acotar el origen antes de abrir nada:</p>
+<ul class="mt-4 space-y-3 text-muted">
+  <li>• <strong class="text-ink">Observar hasta dónde baja el agua.</strong> Si el nivel se detiene siempre a la altura de una pieza (skimmer, foco, boquilla), el fallo está en esa pieza o en su junta con el vaso.</li>
+  <li>• <strong class="text-ink">Revisar las piezas empotradas</strong> y el estado de las juntas y del revestimiento.</li>
+  <li>• <strong class="text-ink">Probar las tuberías por tramos</strong> (aspiración, impulsión, retorno) para ver cuál no mantiene la presión.</li>
+  <li>• <strong class="text-ink">Inspeccionar el cuarto de depuración:</strong> bomba, filtro, válvulas y uniones.</li>
+</ul>
+<p class="mt-4 text-muted">Con el punto localizado, te explicamos qué hay que reparar y cuánto costará antes de empezar.</p>`
+      },
+      {
+        h2: 'Fugas en piscinas de hormigón, gresite y otros vasos',
+        html: `<p class="text-muted">El tipo de vaso condiciona dónde buscar. En una <strong class="text-ink">piscina de hormigón con gresite</strong> la pérdida suele estar en las juntas entre piezas y vaso, en fisuras por dilataciones o en zonas donde el revestimiento se ha desprendido. En una de <strong class="text-ink">liner o poliéster</strong> se revisan además roturas del propio revestimiento y las uniones con skimmers y boquillas. En cualquier caso, las tuberías enterradas y las piezas empotradas son los puntos que más se repiten, y una fisura en el vaso suele ser la última explicación, después de descartar esas.</p>`
+      },
+      {
+        h2: 'Reparar una fuga sin vaciar la piscina',
+        html: `<p class="text-muted">Vaciar una piscina no es lo primero que hay que hacer, y muchas veces no hace falta. Una fuga en las tuberías o en el cuarto de depuración se repara sin tocar el agua del vaso. Si el fallo está en una pieza empotrada, normalmente basta con bajar el nivel hasta por debajo de ella, no con vaciar todo. Cuando el vaso se vacía por completo conviene hacerlo con criterio, porque un vaso de obra sin agua puede sufrir con el sol y con la presión del terreno (lo explicamos en la sección sobre <a href="/zonas/madrid-noroeste/" class="font-700 text-brandDeep underline">vaciar o desaguar la piscina</a>). Mientras llega la revisión, no vacíes la piscina y apunta cada día cuánto baja el nivel: es un dato muy útil para localizar el origen.</p>`
+      },
+      {
+        h2: 'Detección de fugas en tu zona',
+        html: `<p class="text-muted">Es lo que más nos piden en el sur de Madrid: damos servicio en <a href="/zonas/leganes/" class="font-700 text-brandDeep underline">Leganés</a>, <a href="/zonas/getafe/" class="font-700 text-brandDeep underline">Getafe</a>, <a href="/zonas/alcorcon/" class="font-700 text-brandDeep underline">Alcorcón</a> y <a href="/zonas/mostoles/" class="font-700 text-brandDeep underline">Móstoles</a>, y también en <a href="/zonas/torrelodones/" class="font-700 text-brandDeep underline">Torrelodones</a> y en el resto de Madrid y alrededores.</p>`
       }
     ],
     proceso: [
@@ -335,12 +410,15 @@ export const SERVICIOS = [
       ['Reparación', 'Reparamos la fuga y comprobamos que el nivel se mantiene.']
     ],
     faqs: [
+      ['Mi piscina pierde agua en Madrid, ¿qué hago?', 'Primero comprueba si es evaporación con la prueba del cubo. Si baja más que el cubo, no vacíes la piscina: apunta cuánto baja al día, avísanos y la revisamos para localizar el origen.'],
       ['¿Cómo sé si mi piscina tiene una fuga?', 'Haz la prueba del cubo: coloca un cubo con agua en el escalón, marca ambos niveles y compáralos a las 24-48 horas. Si la piscina baja bastante más que el cubo, hay una fuga.'],
+      ['¿Se puede reparar una fuga sin vaciar la piscina?', 'En muchos casos sí. Las fugas del circuito y del cuarto de depuración se arreglan sin tocar el agua del vaso, y las de piezas empotradas suelen requerir solo bajar el nivel por debajo de la pieza. Cuando la causa es el propio vaso, depende del daño.'],
+      ['¿Cómo se detecta una fuga en una piscina de hormigón o de gresite?', 'Se confirma que es fuga y no evaporación, se observa a qué altura se detiene el agua, se revisan juntas y piezas empotradas y se prueban las tuberías por tramos. Una fisura en el vaso suele ser la última explicación, después de descartar esas otras opciones.'],
       ['¿Cuánta agua pierde una piscina por evaporación?', 'Depende del calor, el viento y el sol, pero en verano es normal perder algunos milímetros al día. Pérdidas mayores o constantes suelen indicar una fuga.'],
       ['¿Dónde suelen estar las fugas de una piscina?', 'Lo más habitual es en las piezas empotradas (skimmers, boquillas, focos), en las tuberías del circuito de depuración y en los equipos. Las grietas en el vaso son menos frecuentes.']
     ],
     relacionados: ['reparacion-equipos-piscina', 'mantenimiento-piscinas-madrid', 'mantenimiento-piscinas-comunidades'],
-    presupuesto: ['Cuántos milímetros o centímetros baja el nivel al día.', 'El resultado de la prueba del cubo, si la has hecho.', 'Si baja igual con la depuradora parada que en marcha.', 'Fotos de humedades, grietas o charcos que hayas visto.']
+    presupuesto: ['Cuántos milímetros o centímetros baja el nivel al día.', 'El resultado de la prueba del cubo, si la has hecho.', 'Si baja igual con la depuradora parada que en marcha.', 'Si el vaso es de hormigón con gresite, de liner o de poliéster.', 'Fotos de humedades, grietas o charcos que hayas visto.']
   },
 
   {

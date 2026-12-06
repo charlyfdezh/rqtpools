@@ -6,7 +6,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { SERVICIOS, ZONAS } from './servicios-data.mjs';
+import { SERVICIOS } from './servicios-data.mjs';
 import { ZONAS_PAGINAS } from './zonas-data.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +33,15 @@ const LOGO = (color, aria) => `<svg viewBox="0 0 180 50" xmlns="http://www.w3.or
 // Enlaces a las páginas de zona (Madrid capital no tiene página propia: la cubre la home)
 const zonaLink = (z, cls) => `<a href="/zonas/${z.slug}/" class="${cls}">${esc(z.ciudad)}</a>`;
 
+// Las zonas se agrupan (campo "grupo" en zonas-data.mjs) para que las listas de enlaces sigan siendo legibles
+const GRUPOS = [['noroeste', 'Noroeste'], ['sur', 'Sur'], ['norte', 'Norte y Madrid capital']];
+const zonasPorGrupo = (excepto) => GRUPOS
+  .map(([g, etiqueta]) => ({ etiqueta, zonas: ZONAS_PAGINAS.filter((z) => z.grupo === g && z.slug !== excepto) }))
+  .filter((g) => g.zonas.length);
+
+// areaServed del JSON-LD: municipios como City y barrios u otras áreas como Place (campos opcionales areaTipo y areaNombre)
+const areaServed = (z) => ({ '@type': z.areaTipo || 'City', name: z.areaNombre || z.ciudad });
+
 function page(s) {
   const esZona = s.tipo === 'zona';
   const url = `${SITE}/${esZona ? 'zonas' : 'servicios'}/${s.slug}/`;
@@ -49,7 +58,7 @@ function page(s) {
     url,
     image: `${SITE}/assets/img/${s.imagen}`,
     provider: { '@type': 'LocalBusiness', '@id': `${SITE}/#business`, name: 'RQT Pools', telephone: '+34678137051', url: `${SITE}/` },
-    areaServed: esZona ? [{ '@type': 'City', name: s.ciudad }] : ZONAS.map((z) => ({ '@type': 'City', name: z.replace(' capital', '') })),
+    areaServed: esZona ? [areaServed(s)] : [{ '@type': 'City', name: 'Madrid' }, ...ZONAS_PAGINAS.filter((z) => !z.hub).map(areaServed)],
     offers: { '@type': 'Offer', description: 'Presupuesto gratuito y sin compromiso', priceCurrency: 'EUR', url: `${SITE}/#cuestionario` }
   };
   const schemaPage = {
@@ -100,8 +109,12 @@ ${e.html}
   const relacionados = s.relacionados.map((r) => `          <a href="/servicios/${r}/" class="flex items-center justify-between gap-3 rounded-[1.25rem] border border-line bg-white p-5 font-700 transition hover:border-brand hover:text-brandDeep">${esc(bySlug[r].nombre)} <svg class="icon text-brandDeep" aria-hidden="true"><use href="/assets/icons.svg#ph-arrow-right"></use></svg></a>`).join('\n');
   const linkCls = 'font-700 text-brandDeep underline';
   const zonasTexto = esZona
-    ? `También trabajamos en Madrid capital, ${ZONAS_PAGINAS.filter((z) => z.slug !== s.slug).map((z) => zonaLink(z, linkCls)).join(', ')} y el resto de la Comunidad de Madrid.`
-    : `${esc(s.nombre)} en Madrid capital, ${ZONAS_PAGINAS.map((z) => zonaLink(z, linkCls)).join(', ')} y alrededores de la Comunidad de Madrid.`;
+    ? 'También trabajamos en Madrid capital y en el resto de la Comunidad de Madrid.'
+    : `${esc(s.nombre)} en Madrid capital y alrededores de la Comunidad de Madrid.`;
+  const zonasLista = zonasPorGrupo(esZona ? s.slug : null)
+    .map((g) => `          <li><strong class="text-ink">${g.etiqueta}:</strong> ${g.zonas.map((z) => zonaLink(z, linkCls)).join(', ')}</li>`).join('\n');
+  const zonasFooter = zonasPorGrupo(null)
+    .map((g) => `          <li><span class="text-white">${g.etiqueta}:</span> ${g.zonas.map((z) => zonaLink(z, 'transition hover:text-white')).join(', ')}</li>`).join('\n');
   const otros = SERVICIOS.map((o) => `          <li><a href="/servicios/${o.slug}/" class="transition hover:text-white">${esc(o.nombre)}</a></li>`).join('\n');
 
   return `<!doctype html>
@@ -235,6 +248,9 @@ ${faqs}
       <section class="mt-14 rounded-[1.25rem] border border-brand/15 bg-tint p-6">
         <h2 class="font-display text-xl font-800">${esZona ? 'Otras zonas donde trabajamos' : 'Zonas donde trabajamos'}</h2>
         <p class="mt-2 text-muted">${zonasTexto} Lunes a sábado, de 8:00 a 20:00.</p>
+        <ul class="mt-3 space-y-1.5 text-muted">
+${zonasLista}
+        </ul>
       </section>
 
       <section class="mt-14">
@@ -283,7 +299,8 @@ ${otros}
         <p class="mb-4 font-display text-sm font-700 uppercase tracking-wide text-white">Información</p>
         <ul class="space-y-3 text-sm">
           <li>Lun a Sáb, 8:00 - 20:00</li>
-          <li>Madrid, ${ZONAS_PAGINAS.map((z) => zonaLink(z, 'transition hover:text-white')).join(', ')}</li>
+          <li>Madrid capital</li>
+${zonasFooter}
           <li><a href="/#cuestionario" class="font-700 text-white">Pedir presupuesto</a></li>
         </ul>
       </div>

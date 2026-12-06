@@ -4,7 +4,7 @@
 
 Datos clave:
 
-- Zona de servicio: Madrid capital y Comunidad de Madrid (Pozuelo de Alarcón, Las Rozas de Madrid, Boadilla del Monte, Majadahonda, Alcobendas y alrededores).
+- Zona de servicio: Madrid capital y Comunidad de Madrid (noroeste: Pozuelo de Alarcón, Las Rozas de Madrid, Majadahonda, Boadilla del Monte y Torrelodones; sur: Leganés, Getafe, Alcorcón y Móstoles; norte: Alcobendas y los barrios madrileños de Montecarmelo, Sanchinarro y Barajas; y alrededores).
 - Horario: lunes a sábado, de 8:00 a 20:00.
 - Teléfono y WhatsApp: +34 678 13 70 51
 - Correo: hola@rqtpools.com
@@ -15,7 +15,7 @@ Datos clave:
 ## Servicios
 
 - [Mantenimiento de piscinas en Madrid](https://rqtpools.com/servicios/mantenimiento-piscinas-madrid/): visita semanal en temporada con limpieza, control del agua y revisión de la depuradora.
-- [Tratamiento del agua](https://rqtpools.com/servicios/tratamiento-agua-piscina/): ajuste de pH y desinfectante, agua verde o turbia, piscinas de sal.
+- [Tratamiento del agua](https://rqtpools.com/servicios/tratamiento-agua-piscina/): tratamiento de choque para agua turbia o verde, preventivo contra algas, control de cloro y pH, piscinas de comunidad y de sal.
 - [Cambio de lecho filtrante](https://rqtpools.com/servicios/cambio-lecho-filtrante/): sustitución de arena o vidrio del filtro, cada 3-5 años si es arena y cada 6-10 años si es vidrio.
 - [Instalación de filtros y depuradoras](https://rqtpools.com/servicios/instalacion-filtros-depuradoras/): bombas (incluidas de velocidad variable), filtros y depuradoras completas.
 - [Lonas y cubiertas](https://rqtpools.com/servicios/lonas-cubiertas-piscina/): lonas de invierno, cubiertas de verano y mantas térmicas a medida.
@@ -31,6 +31,15 @@ Datos clave:
 - [Mantenimiento de piscinas en Boadilla del Monte](https://rqtpools.com/zonas/boadilla-del-monte/)
 - [Mantenimiento de piscinas en Majadahonda](https://rqtpools.com/zonas/majadahonda/)
 - [Mantenimiento de piscinas en Alcobendas y La Moraleja](https://rqtpools.com/zonas/alcobendas/)
+- [Mantenimiento de piscinas en Madrid noroeste (Pozuelo, Las Rozas, Majadahonda, Boadilla, Torrelodones)](https://rqtpools.com/zonas/madrid-noroeste/)
+- [Detección de fugas y mantenimiento de piscinas en Torrelodones](https://rqtpools.com/zonas/torrelodones/)
+- [Detección de fugas y mantenimiento de piscinas en Leganés](https://rqtpools.com/zonas/leganes/)
+- [Detección de fugas y mantenimiento de piscinas en Getafe](https://rqtpools.com/zonas/getafe/)
+- [Detección de fugas y mantenimiento de piscinas en Alcorcón](https://rqtpools.com/zonas/alcorcon/)
+- [Detección de fugas y mantenimiento de piscinas en Móstoles](https://rqtpools.com/zonas/mostoles/)
+- [Tratamiento del agua y control de cloro de piscinas en Montecarmelo](https://rqtpools.com/zonas/montecarmelo/)
+- [Tratamiento preventivo contra algas y mantenimiento de piscinas en Sanchinarro](https://rqtpools.com/zonas/sanchinarro/)
+- [Tratamiento de choque para piscinas con agua turbia en Barajas](https://rqtpools.com/zonas/barajas/)
 
 ## Contacto
 

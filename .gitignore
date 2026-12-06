@@ -37,3 +37,7 @@ test-results/
 .playwright/
 coverage/
 .vitest/
+
+# Exportaciones (Search Console, etc.): datos privados, nunca publicar
+*.zip
+*.csv

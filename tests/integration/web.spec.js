@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { ZONAS_PAGINAS } from '../../scripts/zonas-data.mjs';
 
 // Marca el consentimiento de cookies antes de cargar para que el banner no estorbe
 async function dismissCookiesBeforeLoad(page) {
@@ -414,11 +415,12 @@ test.describe('Nombre del sitio e icono en Google', () => {
 });
 
 test.describe('Páginas por municipio (SEO local)', () => {
-  test('la home enlaza a las 5 zonas y cada una tiene H1 propio, canonical, schema y enlaces a servicios', async ({ page, request }) => {
+  test('la home enlaza a todas las zonas y cada una tiene H1 propio, canonical, schema y enlaces a servicios', async ({ page, request }) => {
     await dismissCookiesBeforeLoad(page);
     await page.goto('/');
     const hrefs = await page.locator('#zonas a[href^="zonas/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')));
-    expect(hrefs.length).toBe(5);
+    expect(hrefs.length).toBe(ZONAS_PAGINAS.length);
+    expect([...hrefs].sort()).toEqual(ZONAS_PAGINAS.map((z) => `zonas/${z.slug}/`).sort());
     const h1s = new Set();
     for (const href of hrefs) {
       await page.goto('/' + href);
@@ -428,9 +430,12 @@ test.describe('Páginas por municipio (SEO local)', () => {
       const blocks = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((b) => JSON.parse(b));
       const service = blocks.find((b) => b['@type'] === 'Service');
       expect(service.areaServed).toHaveLength(1);
+      const zona = ZONAS_PAGINAS.find((z) => `zonas/${z.slug}/` === href);
+      expect(service.areaServed[0]['@type']).toBe(zona.areaTipo || 'City');
+      expect(service.areaServed[0].name).toBe(zona.areaNombre || zona.ciudad);
       expect(await page.locator('main a[href^="/servicios/"]').count()).toBeGreaterThan(2);
     }
-    expect(h1s.size).toBe(5);
+    expect(h1s.size).toBe(ZONAS_PAGINAS.length);
     const sitemap = await (await request.get('/sitemap.xml')).text();
     for (const href of hrefs) expect(sitemap).toContain('https://rqtpools.com/' + href);
   });
