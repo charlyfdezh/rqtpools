@@ -2,7 +2,7 @@
 # GitHub Pages ignora este archivo. La CSP principal sigue en el <meta> de cada página;
 # aquí solo se añade lo que un <meta> no puede hacer (frame-ancestors).
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

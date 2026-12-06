@@ -29,8 +29,16 @@ const server = http.createServer(async (req, res) => {
     if (pathname.endsWith('/')) pathname += 'index.html';
     // Evita salir de la raíz
     const safe = normalize(pathname).replace(/^(\.\.[/\\])+/, '');
-    const file = join(root, safe);
-    const data = await readFile(file);
+    let file = join(root, safe);
+    let data;
+    try {
+      data = await readFile(file);
+    } catch (err) {
+      // Como Cloudflare Pages: /x sirve /x.html si no existe el archivo sin extensión
+      if (extname(file)) throw err;
+      file += '.html';
+      data = await readFile(file);
+    }
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' });
     res.end(data);
   } catch {

@@ -285,7 +285,7 @@ test.describe('Seguridad', () => {
   });
 
   test('las páginas legales también declaran CSP', async ({ page }) => {
-    for (const path of ['/aviso-legal.html', '/politica-privacidad.html', '/politica-cookies.html']) {
+    for (const path of ['/aviso-legal', '/politica-privacidad', '/politica-cookies']) {
       await page.goto(path);
       const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
       expect(csp, 'CSP en ' + path).toContain("object-src 'none'");
@@ -297,13 +297,13 @@ test.describe('Páginas legales', () => {
   test('los enlaces del footer llevan a las páginas legales', async ({ page }) => {
     await dismissCookiesBeforeLoad(page);
     await page.goto('/');
-    await expect(page.locator('footer a[href="aviso-legal.html"]').first()).toBeVisible();
-    await expect(page.locator('footer a[href="politica-privacidad.html"]').first()).toBeVisible();
-    await expect(page.locator('footer a[href="politica-cookies.html"]').first()).toBeVisible();
+    await expect(page.locator('footer a[href="/aviso-legal"]').first()).toBeVisible();
+    await expect(page.locator('footer a[href="/politica-privacidad"]').first()).toBeVisible();
+    await expect(page.locator('footer a[href="/politica-cookies"]').first()).toBeVisible();
   });
 
   test('la política de privacidad carga y muestra el correo de contacto correcto', async ({ page }) => {
-    await page.goto('/politica-privacidad.html');
+    await page.goto('/politica-privacidad');
     await expect(page.locator('h1')).toHaveText('Política de privacidad');
     await expect(page.locator('a[href="mailto:hola@rqtpools.com"]').first()).toBeVisible();
   });

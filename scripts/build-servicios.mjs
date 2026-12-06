@@ -309,9 +309,9 @@ ${zonasFooter}
       <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-5 text-xs text-white/55 sm:flex-row sm:px-8">
         <p>© 2026 RQT Pools. Todos los derechos reservados.</p>
         <div class="flex flex-wrap gap-x-5 gap-y-2">
-          <a href="/aviso-legal.html" class="transition hover:text-white">Aviso legal</a>
-          <a href="/politica-privacidad.html" class="transition hover:text-white">Política de privacidad</a>
-          <a href="/politica-cookies.html" class="transition hover:text-white">Cookies</a>
+          <a href="/aviso-legal" class="transition hover:text-white">Aviso legal</a>
+          <a href="/politica-privacidad" class="transition hover:text-white">Política de privacidad</a>
+          <a href="/politica-cookies" class="transition hover:text-white">Cookies</a>
         </div>
       </div>
     </div>
@@ -331,7 +331,7 @@ function sitemap() {
     { loc: `${SITE}/`, priority: '1.0', changefreq: 'monthly' },
     ...SERVICIOS.map((s) => ({ loc: `${SITE}/servicios/${s.slug}/`, priority: '0.8', changefreq: 'monthly' })),
     ...ZONAS_PAGINAS.map((z) => ({ loc: `${SITE}/zonas/${z.slug}/`, priority: '0.7', changefreq: 'monthly' })),
-    ...['aviso-legal.html', 'politica-privacidad.html', 'politica-cookies.html'].map((p) => ({ loc: `${SITE}/${p}`, priority: '0.2', changefreq: 'yearly' }))
+    ...['aviso-legal', 'politica-privacidad', 'politica-cookies'].map((p) => ({ loc: `${SITE}/${p}`, priority: '0.2', changefreq: 'yearly' }))
   ];
   return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     urls.map((u) => `  <url>\n    <loc>${u.loc}</loc>\n    <lastmod>${HOY}</lastmod>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`).join('\n') +
