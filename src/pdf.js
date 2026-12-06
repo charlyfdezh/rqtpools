@@ -28,7 +28,7 @@ export async function generarPdf(p, a) {
   const lineasDe = (s, w) => doc.splitTextToSize(String(s || ''), w);
 
   // Cabecera (página 1)
-  doc.addImage(logo, 'PNG', M, 12, 38, 38 * 336 / 620);
+  doc.addImage(logo, 'PNG', M, 12, 38, 38 * 298 / 620);
   doc.setFont('helvetica', 'bold'); doc.setFontSize(10); set(NAVY);
   const emp = [a.nombreComercial];
   const filas = [a.nombreLegal, a.nif ? 'NIF: ' + a.nif : '', a.domicilio, a.telefono, a.email, a.web];
