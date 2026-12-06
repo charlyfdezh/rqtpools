@@ -14,3 +14,4 @@ exclude:
   - assets/tailwind-input.css
   - qr_rqtpools.png
   - qr_rqtpools.svg
+  - herramientas

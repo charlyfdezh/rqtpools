@@ -41,3 +41,6 @@ coverage/
 # Exportaciones (Search Console, etc.): datos privados, nunca publicar
 *.zip
 *.csv
+
+# Presupuestos generados: datos de clientes, nunca publicar
+P-*.pdf
