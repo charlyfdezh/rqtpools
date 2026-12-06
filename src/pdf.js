@@ -20,7 +20,7 @@ const eur = (c) => formatoEuros(c).replace(/\u00a0/g, ' ');
 
 export async function generarPdf(p, a) {
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit: 'mm', format: 'a4' });
+  const doc = new jsPDF({ unit: 'mm', format: 'a4', compress: true });
   const logo = await cargarLogo();
   const t = calcularTotales(p.lineas, p.descuento, p.iva);
   const set = (c) => doc.setTextColor(...c);
