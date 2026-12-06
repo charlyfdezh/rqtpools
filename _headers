@@ -1,0 +1,17 @@
+# Cabeceras HTTP de seguridad y caché (formato de Cloudflare Pages y Netlify).
+# GitHub Pages ignora este archivo. La CSP principal sigue en el <meta> de cada página;
+# aquí solo se añade lo que un <meta> no puede hacer (frame-ancestors).
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/img/*
+  Cache-Control: public, max-age=604800

@@ -226,6 +226,30 @@ test.describe('Seguridad', () => {
     expect(csp).not.toContain('frame-ancestors');
   });
 
+  test('la home no permite scripts en línea (todo el JS va en archivos propios)', async ({ page }) => {
+    await dismissCookiesBeforeLoad(page);
+    const errores = [];
+    page.on('console', (m) => { if (m.type() === 'error') errores.push(m.text()); });
+    await page.goto('/');
+    const csp = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content');
+    expect(csp).toContain("script-src 'self';");
+    const scriptSrc = csp.split(';').find((d) => d.trim().startsWith('script-src'));
+    expect(scriptSrc).not.toContain('unsafe-inline');
+    // Solo se permiten <script> con src o JSON-LD (que no se ejecuta)
+    const inline = await page.locator('script:not([src]):not([type="application/ld+json"])').count();
+    expect(inline).toBe(0);
+    // El JS de la página funciona con esa CSP (el menú y el cuestionario responden)
+    await expect(page.locator('#quizStepLabel')).toHaveText('Paso 1 de 4');
+    expect(errores.filter((e) => /Content Security Policy/i.test(e))).toEqual([]);
+  });
+
+  test('existe una página 404 propia en español y sin indexar', async ({ page }) => {
+    await page.goto('/404.html');
+    await expect(page.locator('h1')).toHaveText('Esta página no existe');
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+    await expect(page.locator('a[href="/"]').first()).toBeVisible();
+  });
+
   test('no se cargan hojas de estilo ni fuentes de terceros (todo auto-alojado)', async ({ page }) => {
     await dismissCookiesBeforeLoad(page);
     const externas = [];

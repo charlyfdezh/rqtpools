@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <!-- ===== Seguridad (cabeceras vía meta) ===== -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self' https://wa.me mailto:; base-uri 'self'; object-src 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- ===== SEO Primario ===== -->
@@ -55,6 +55,8 @@
 
   <!-- Tailwind compilado estáticamente (sin CDN: CSP estricta, sin unsafe-eval) -->
   <link rel="stylesheet" href="assets/styles.css" />
+  <!-- Sin JavaScript, el contenido animado debe verse igualmente -->
+  <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 
   <style>
     html { scroll-behavior: smooth; }
@@ -628,7 +630,7 @@
               <span id="quizStepLabel">Paso 1 de 4</span>
               <span id="quizPercent">25%</span>
             </div>
-            <div class="h-2 w-full overflow-hidden rounded-full bg-tint">
+            <div id="quizBarTrack" class="h-2 w-full overflow-hidden rounded-full bg-tint" role="progressbar" aria-label="Progreso del cuestionario" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" aria-valuetext="Paso 1 de 4">
               <div id="quizBar" class="h-full rounded-full bg-brand transition-all duration-300" style="width:25%"></div>
             </div>
           </div>
@@ -955,161 +957,6 @@
 
   <!-- ========================= SCRIPTS ========================= -->
   <script src="assets/quiz-logic.js"></script>
-  <script>
-    // ---- Menú móvil ----
-    const menuBtn = document.getElementById('menuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    function setMenu(open) {
-      mobileMenu.classList.toggle('hidden', !open);
-      menuBtn.setAttribute('aria-expanded', String(open));
-    }
-    menuBtn.addEventListener('click', () => setMenu(mobileMenu.classList.contains('hidden')));
-    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-
-    // ---- Revelado al hacer scroll ----
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
-
-    // ---- Cuestionario ----
-    const answers = { servicio: null, tipo: null, cuando: null };
-    const steps = ['1', '2', '3', '4'];
-    let current = 0;
-
-    const bar = document.getElementById('quizBar');
-    const stepLabel = document.getElementById('quizStepLabel');
-    const percent = document.getElementById('quizPercent');
-    const backBtn = document.getElementById('quizBack');
-    const navHint = document.querySelector('#quizNav p');
-
-    function showStep(idx) {
-      document.querySelectorAll('.quiz-step').forEach(s => s.classList.add('hidden'));
-      const key = (idx === 'done') ? 'done' : steps[idx];
-      document.querySelector('.quiz-step[data-step="' + key + '"]').classList.remove('hidden');
-
-      if (idx === 'done') {
-        document.getElementById('quizProgressWrap').classList.add('hidden');
-        document.getElementById('quizNav').classList.add('hidden');
-        return;
-      }
-      const human = idx + 1;
-      const pct = Math.round((human / steps.length) * 100);
-      bar.style.width = pct + '%';
-      percent.textContent = pct + '%';
-      stepLabel.textContent = 'Paso ' + human + ' de ' + steps.length;
-      backBtn.classList.toggle('invisible', idx === 0);
-      navHint.textContent = (idx === 3) ? 'Revisa tus datos y envía' : 'Selecciona una opción para continuar';
-    }
-
-    // Selección de opciones
-    document.querySelectorAll('.opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const group = btn.dataset.group;
-        document.querySelectorAll('.opt[data-group="' + group + '"]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-        btn.setAttribute('aria-pressed', 'true');
-        answers[group] = btn.dataset.value;
-        if (current < 3) { current++; setTimeout(() => showStep(current), 220); }
-      });
-    });
-
-    backBtn.addEventListener('click', () => { if (current > 0) { current--; showStep(current); } });
-
-    // Lee los datos del formulario desde el DOM
-    function readForm() {
-      return {
-        nombre:    document.getElementById('q-nombre').value,
-        localidad: document.getElementById('q-localidad').value,
-        telefono:  document.getElementById('q-telefono').value,
-        email:     document.getElementById('q-email').value,
-        detalles:  document.getElementById('q-detalles').value,
-        servicio:  answers.servicio,
-        tipo:      answers.tipo,
-        cuando:    answers.cuando,
-        marketing: document.getElementById('q-marketing').checked,
-        privacy:   document.getElementById('q-privacy').checked,
-        website:   document.getElementById('q-website').value
-      };
-    }
-
-    // Muestra/oculta el mensaje de error de un campo y lo marca para lectores de pantalla
-    const FIELD_IDS = { nombre: 'q-nombre', localidad: 'q-localidad', telefono: 'q-telefono', email: 'q-email', privacy: 'q-privacy' };
-    function toggleError(campo, mostrar) {
-      const el = document.querySelector('[data-err="' + campo + '"]');
-      if (el) el.classList.toggle('hidden', !mostrar);
-      const input = document.getElementById(FIELD_IDS[campo]);
-      if (input) input.setAttribute('aria-invalid', String(mostrar));
-    }
-
-    // Validación paso 4 (todas las reglas viven en QuizLogic)
-    function validate() {
-      const result = QuizLogic.validateLead(readForm());
-      const campos = Object.keys(FIELD_IDS);
-      campos.forEach(function (campo) { toggleError(campo, !!result.errors[campo]); });
-      // Lleva el foco al primer campo con error
-      const primero = campos.find(function (campo) { return result.errors[campo]; });
-      if (primero) document.getElementById(FIELD_IDS[primero]).focus();
-      return result.valid;
-    }
-
-    function buildMessage() {
-      return QuizLogic.buildMessage(readForm());
-    }
-
-    document.getElementById('send-wa').addEventListener('click', () => {
-      if (!validate()) return;
-      const msg = encodeURIComponent(buildMessage());
-      window.open('https://wa.me/34678137051?text=' + msg, '_blank');
-      showStep('done');
-    });
-
-    document.getElementById('send-email').addEventListener('click', () => {
-      if (!validate()) return;
-      const subject = encodeURIComponent('Solicitud de presupuesto - RQT Pools');
-      const body = encodeURIComponent(buildMessage());
-      window.location.href = 'mailto:hola@rqtpools.com?subject=' + subject + '&body=' + body;
-      showStep('done');
-    });
-
-    // Reiniciar el cuestionario para enviar otra solicitud
-    function resetQuiz() {
-      answers.servicio = null;
-      answers.tipo = null;
-      answers.cuando = null;
-      document.querySelectorAll('.opt').forEach(b => b.setAttribute('aria-pressed', 'false'));
-      ['q-nombre', 'q-localidad', 'q-telefono', 'q-email', 'q-detalles'].forEach(id => { document.getElementById(id).value = ''; });
-      document.getElementById('q-privacy').checked = false;
-      document.getElementById('q-marketing').checked = false;
-      Object.keys(FIELD_IDS).forEach(campo => toggleError(campo, false));
-      document.getElementById('quizProgressWrap').classList.remove('hidden');
-      document.getElementById('quizNav').classList.remove('hidden');
-      current = 0;
-      showStep(0);
-      document.getElementById('cuestionario').scrollIntoView({ behavior: 'smooth' });
-    }
-    document.getElementById('quiz-restart').addEventListener('click', resetQuiz);
-
-    // Evitar envío del form con Enter
-    document.getElementById('quizForm').addEventListener('submit', e => e.preventDefault());
-
-    showStep(0);
-
-    // ---- Banner de cookies RGPD ----
-    (function() {
-      const KEY = 'rqt-cookie-consent';
-      const banner = document.getElementById('cookie-banner');
-      if (!banner) return;
-      const saved = localStorage.getItem(KEY);
-      if (!saved) {
-        setTimeout(() => banner.classList.remove('hidden'), 1200);
-      }
-      const setChoice = (value) => {
-        try { localStorage.setItem(KEY, value); } catch (e) {}
-        banner.classList.add('hidden');
-      };
-      document.getElementById('cookie-accept').addEventListener('click', () => setChoice('accepted'));
-      document.getElementById('cookie-reject').addEventListener('click', () => setChoice('rejected'));
-    })();
-  </script>
+  <script src="assets/main.js"></script>
 </body>
 </html>
