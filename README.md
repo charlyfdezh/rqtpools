@@ -39,6 +39,7 @@ rqtpools/
 ├── scripts/zonas-data.mjs        # Textos de las páginas por municipio
 ├── scripts/build-icons.mjs       # Sprite de iconos (assets/icons.svg) a partir de Phosphor
 ├── scripts/build-servicios.mjs   # Generador de páginas de servicio + sitemap.xml
+├── herramientas/presupuestos/    # Generador de presupuestos INTERNO (no se publica: excluido en _config.yml)
 ├── llms.txt                      # Resumen de la empresa para ChatGPT, Claude, Gemini...
 ├── aviso-legal.html              # Aviso legal (LSSI-CE)
 ├── politica-privacidad.html      # Política de privacidad (RGPD)
